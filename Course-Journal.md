@@ -1,7 +1,7 @@
 # Week 1 (01/16-01/22)
 ## Overview
 Following introductions, this week was primarily focused on understanding the rules of engagement and the responsibilities of penetration testers. After developing rules of engagement, we began discussing passive reconnaissance and the attack methodology.
-## Points of interest
+## Points of interest (Lecture notes)
 ### Definition of penetration testing
 Penetration testing is “defined as a legal and authorized attempt to locate and successfully exploit computer systems for the purpose of making those systems more secure” - Engebretson
 ### How does penetration testing relate to other forms of security assessments?
