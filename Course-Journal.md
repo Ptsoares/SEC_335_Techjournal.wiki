@@ -14,7 +14,7 @@ Opaque A.K.A. black/closed box means that the environment is unknown by testers-
 * Pen testers have a series of legal protections for their work--so do the organizations that are being tested.
 * Involved parties must follow the rules of engagement that are established prior to testing.
 ### Penetration testing phases:
-1. Reconnaissance: ID potential targets, **no environment interaction yet**
+### 1. Reconnaissance: ID potential targets, **no environment interaction yet**
 * Passive recon is largely composed of OSINT (open source intelligence) since there shouldn't be any direct interactions with the network until you move into the later stages of the attack process.
 * Active recon entails interacting directly with the target (permission is needed to do this)
 * The goal of recon is to gather information about the network, including targets, security systems, employees, and 3rd-party service providers
@@ -25,9 +25,9 @@ Some helpful resources:
 * Google Dorking is a popular passive recon approach
 * Shodan is another useful tool for recon
 * Additional tools: The Harvester, Netcraft, Metagoofil
-2. Scanning: Searching for "live hosts", i.e.  web apps, databases, and identifying vulnerabilities (ex. misconfigurations, unpatched vulns)
-3. Exploitation: Attempt to exploit vulnerabilities found during the scanning
-4. Post-exploitation & Maintaining Access: Privilege escalation, pivoting, etc.
-5. Reporting: Generating reports for organizations following test(s)
+### 2. Scanning: Searching for "live hosts", i.e.  web apps, databases, and identifying vulnerabilities (ex. misconfigurations, unpatched vulns)
+### 3. Exploitation: Attempt to exploit vulnerabilities found during the scanning
+### 4. Post-exploitation & Maintaining Access: Privilege escalation, pivoting, etc.
+### 5. Reporting: Generating reports for organizations following test(s)
 
 
