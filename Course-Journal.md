@@ -38,7 +38,9 @@ While online tools can be especially useful, it's not good practice to run anyth
 ### 5. Reporting: Generating reports for organizations following test(s)
 
 ## Passive Recon activity
-An in-class activity was conducted to expose students to passive recon approaches:
+An in-class activity was conducted to expose students to passive recon approaches (NOTE: All of this activity was theoretical and there was no intent to follow through with anything--all information in this section was non-malicious):
 * Students started by identifying a medium-sized company
 * From there, students made a document and collected open-source, free, and publicly available information about the company, such as any internet addresses, domain names, key employees, and any publicly available workplace technology (i.e. job postings with experience requirements). This reflected the sort of information that pen testers would collect in phase one of the attack sequence.
+
+My group used Google Dorking techniques and OSINT techniques including using LinkedIn and company web pages to collect information about the medium-sized company we chose. "site:" was a popular starting point for Google Dorking since we found multiple pages hosted by the same domain. Sites such as whatsmyip.org and similar DNS-related resources were helpful in identifying some information as well. Leveraging LinkedIn proved a useful way to collect what kind of servers and program languages were being used in the workplace, and performing an ARIS WhoIS yielded that the IP of the company was hosted off-site. IP addresses that were found would be potentially useful targets for scans, and the employees found on LinkedIn provided examples of some potential social engineering targets.
 
