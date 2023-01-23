@@ -44,3 +44,30 @@ An in-class activity was conducted to expose students to passive recon approache
 
 My group used Google Dorking techniques and OSINT techniques including using LinkedIn and company web pages to collect information about the medium-sized company we chose. "site:" was a popular starting point for Google Dorking since we found multiple pages hosted by the same domain. Sites such as whatsmyip.org and similar DNS-related resources were helpful in identifying some information as well. Leveraging LinkedIn proved a useful way to collect what kind of servers and program languages were being used in the workplace, and performing an ARIS WhoIS yielded that the IP of the company was hosted off-site. IP addresses that were found would be potentially useful targets for scans, and the employees found on LinkedIn provided examples of some potential social engineering targets.
 
+## Reading: Chapter 4: Internet Information Gathering
+### What to look for during OSINT
+* Company subdomains
+* Websites
+* Public IP addresses (including the one on the cloud AWS/Azure)
+* Leaked internal IP addresses
+* Previous breaches
+* Significant business change (e.g. acquisitions)
+* Business phone numbers (Social engineering)
+* Employee public information (Social engineering)
+* A company presence on social media (e.g. LinkedIn)
+### Use internet search engines to get your results
+Use search engines to take advantage of leaks in the wild, such as Google, shodan.io, and duckduckgo:
+* Shodan
+Shodan has many useful filters for searching with:
+|Search Filter| Example |
+| ----------- | ------- |
+| Port        | Port:80 |
+### Use Shodan
+
+### Use Google Queries
+
+### See how to display information about domains using Whois database
+
+### See how the essential tools for passive footprinting work on Kali, including TheHarvester, Dmitry, and Maltego
+
+
