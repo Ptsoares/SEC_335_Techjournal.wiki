@@ -58,10 +58,19 @@ My group used Google Dorking techniques and OSINT techniques including using Lin
 ### Use internet search engines to get your results
 Use search engines to take advantage of leaks in the wild, such as Google, shodan.io, and duckduckgo:
 * Shodan
-Shodan has many useful filters for searching with:
-|Search Filter| Example |
-| ----------- | ------- |
-| Port        | Port:80 |
+Shodan has many useful filters for searching with: 
+ 
+| Search Filter | Example |
+| ------------- | ------- |
+| Port | Port:80 |
+| Product | Product: "Apache" |
+| Org | Org: "Target company name" |
+| Country | Country:CA |
+| City | City:Montreal |
+| hostname | Hostname: "domain-name.com" |
+| Server | Server: "Linux" |
+| http.title | http.title:"Dashboard"| 
+
 ### Use Shodan
 
 ### Use Google Queries
