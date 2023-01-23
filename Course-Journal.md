@@ -38,7 +38,7 @@ While online tools can be especially useful, it's not good practice to run anyth
 ### 5. Reporting: Generating reports for organizations following test(s)
 
 ## Passive Recon activity
-An in-class activity was conducted to expose students to passive recon approaches (NOTE: All of this activity was theoretical and there was no intent to follow through with anything--all information in this section was non-malicious):
+An in-class activity was conducted to expose students to passive recon approaches (**NOTE: All of this activity was theoretical and there was no intent to follow through with anything--all information in this section was non-malicious**):
 * Students started by identifying a medium-sized company
 * From there, students made a document and collected open-source, free, and publicly available information about the company, such as any internet addresses, domain names, key employees, and any publicly available workplace technology (i.e. job postings with experience requirements). This reflected the sort of information that pen testers would collect in phase one of the attack sequence.
 
