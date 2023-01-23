@@ -57,7 +57,7 @@ My group used Google Dorking techniques and OSINT techniques including using Lin
 * A company presence on social media (e.g. LinkedIn)
 ### Use internet search engines to get your results
 Use search engines to take advantage of leaks in the wild, such as Google, shodan.io, and duckduckgo:
-* Shodan
+### Use Shodan
 Shodan has many useful filters for searching with: 
  
 | Search Filter | Example |
@@ -71,12 +71,62 @@ Shodan has many useful filters for searching with:
 | Server | Server: "Linux" |
 | http.title | http.title:"Dashboard"| 
 
-### Use Shodan
-
 ### Use Google Queries
+Query Google database (Google Hacking Database (GHDB) or Google Dorking). 
+ 
+A good starting point is to use the `site:` query, as it will search for all web pages and sites related to the target domain (incl. subdomains). You can follow site names with keywords for more advanced searches. GitHub is particularly used by developers, and therefore can lead to leaked information being discovered there. 
+
+Some query examples:
+| Query | Example |
+| ------ | ------- |
+| inurl: | site:[DOMAIN] inurl:?id= |
+| intitle: | intitle:"index of" "cctv" |
+| filetype: | site:[DOMAIN] filetype:"xls" | 
+ 
+A beneficial resource with the latest Google Dorking techniques: 
+
+www.exploit-db.com/google-hacking-database 
+ 
+The site above belongs to the founders of Kali Linux
 
 ### See how to display information about domains using Whois database
-
+Entities that buy a domain name must provide personal information prior to registering the domain. Unless this information is obfuscated with a fee, the Whois database will have information publicly available. 
+ 
+```
+$whois [DOMAIN]
+``` 
+This will return as much information as it can find that's not hidden, including the registrant name, contact phone, email, entity physical address, domain expiry date, and name servers.
 ### See how the essential tools for passive footprinting work on Kali, including TheHarvester, Dmitry, and Maltego
+* TheHarvester
+This is a great tool to find email addresses--email is a good starting point for social engineering. Here's the general format for use: 
+```
+$theHarvester -d [DOMAIN] -b [online sources] -s
+```
+`d` is the switch that specifies target name
+ 
+`-s` specifies searching Shodan
+ 
+`-b` specifies the data source name 
+ 
+`-h` is the help command
+* DMitry (Deepmagic information gathering tool)
+`-w` performs a Whois lookup
+ 
+`-n` retrives records from Netcraft.com
+ 
+`-s` searches for subdomains
 
+`-e` searches for email addresses
+ 
+`-p` scans for open TCP ports (NOTE: This isn't passive and enters into scans) 
+  
+Example:
+```
+root@kali:~# dmitry -wnse [DOMAINNAME]
+```
+* Maltego
+The complete functionality of Maltego requires a paid subscription, so only a limited number of tools are readily available for free. It offers close to comprehensive information gathering if you subscribe.
+ 
+Transformation Hub 
 
+A collection of sites where Maltego will fetch data--the data sources you want will need to be installed, and they are either: Paid separately, Free, or require you create an account and use an API token to authenticate and use data. 
