@@ -25,9 +25,20 @@ Some helpful resources:
 * Google Dorking is a popular passive recon approach
 * Shodan is another useful tool for recon
 * Additional tools: The Harvester, Netcraft, Metagoofil
-### 2. Scanning: Searching for "live hosts", i.e.  web apps, databases, and identifying vulnerabilities (ex. misconfigurations, unpatched vulns)
+* DNS reconnaissance: using DNS to map IPs to hosts
+* DNS-based CLI tools: Nslookup, Dig
+* Kali offers Dnsrecon (Data gathering, make sure to pull the latest vers.)
+* MxToolbox can be used to find an email service provider, WhoIs info, etc.
+
+Tools note:
+While online tools can be especially useful, it's not good practice to run anything you don't understand, especially when the source cannot be verifiable. Kali-based tools are relatively safe, however, for the time being, let's stick to manual approaches to mitigate uncontrolled issues.
+### 2. Scanning: Searching for "live hosts", i.e.  web apps, databases, and identifying vulnerabilities (ex. misconfigurations, unpatched vulns) 
 ### 3. Exploitation: Attempt to exploit vulnerabilities found during the scanning
 ### 4. Post-exploitation & Maintaining Access: Privilege escalation, pivoting, etc.
 ### 5. Reporting: Generating reports for organizations following test(s)
 
+## Passive Recon activity
+An in-class activity was conducted to expose students to passive recon approaches:
+* Students started by identifying a medium-sized company
+* From there, students made a document and collected open-source, free, and publicly available information about the company, such as any internet addresses, domain names, key employees, and any publicly available workplace technology (i.e. job postings with experience requirements). This reflected the sort of information that pen testers would collect in phase one of the attack sequence.
 
