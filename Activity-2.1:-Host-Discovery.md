@@ -23,4 +23,6 @@ Here's a [reference](https://learning.oreilly.com/library/view/kali-linux-penetr
  
 Kudos to my peer Oliver Mustoe for pointing me in the right direction with the Linux redirects hint! Resources I viewed after our conversation:
 [Standard Error Redirect](https://www.geeksforgeeks.org/linux-error-redirection/)
-[Standard Output Redirect](https://www.tutorialspoint.com/unix/unix-io-redirections.htm)
+[Standard Output Redirect](https://www.tutorialspoint.com/unix/unix-io-redirections.htm) 
+ 
+Zach Morin worked with me for the original ping script in class, since I don't like "for" loops I used other methods for the different "pings".
