@@ -9,7 +9,12 @@ The command below is how I used fping to do the same thing as the bash script ab
 ```bash
 fping -ga [STARTINGIP] [ENDINGIP] 1>[OUTPUTFILE] 2>/dev/null -q
 ```
-In the command above, `-ga` specifies a range of IPs to scan and only outputs the available IPs. `1>` redirects the standard output to a file, and `2>` redirects the standard errors to a file, in this case a sort of garbage directory. `-q` runs this in "quiet mode", but this was very fast so there wasn't much use in this context.
+In the command above, `-ga` specifies a range of IPs to scan and only outputs the available IPs. `1>` redirects the standard output to a file, and `2>` redirects the standard errors to a file, in this case a sort of garbage directory. `-q` runs this in "quiet mode", but this was very fast so there wasn't much use in this context. 
+ 
+Below is a for loop used to ping through the specified range of IP addresses, filter the output, and send the output to the file sweep0.txt:
+```bash
+for ip in $(seq 2 50); do ping 10.0.5.$ip -c1 -W 1 | grep icmp_seq | egrep -E "10.0.5.[0-9] | 10.0.5.[0-9][0-9]" -o; done > sweep0.txt
+```
 # Issues and troubleshooting
 I initially didn't know how to run the bash script that I'd created, so I looked up the proper syntax. Simply running `bash [FILENAME].sh` was the solution.
  
