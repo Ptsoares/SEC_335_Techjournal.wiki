@@ -22,3 +22,4 @@ I had to conduct multiple iterations of trial and error when editing the bash sc
  
 To filter out the swath of information in Wireshark, I had recalled my previous experiences with the tool. Port filtering has proven to be one of the most effective ways to weed out unnecessary information, so I used this strategy to locate the important packets. It was also helpful to utilize the color coding that Wireshark has for the flagged packets. I prefer to use it as a last resort, but it has its uses.
 # Questions & Misc.
+N/A
