@@ -11,4 +11,4 @@ From this point, I researched enabling Windows services such as remote desktop a
 # Troubleshooting/Reflection
 This lab was the first one so far that came across as relatively straightforward to me--the commands, implementation of settings and configurations on the Windows box, and working with nmap felt more natural than with the scripting. I didn't experience any serious troubleshooting issues during this lab, but I will note that in order to determine proper nmap syntax, I did end up looking up external resources and examples to clarify or confirm my thoughts.
 # Questions & Misc.
-Here's a link to my nmap notes
+Here's a link to my [nmap Utilization](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/nmap-utilization)
