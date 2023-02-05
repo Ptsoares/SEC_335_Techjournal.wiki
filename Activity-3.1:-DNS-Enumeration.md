@@ -1,5 +1,5 @@
 # Overview
-
+The goal of this lab is to become more familiar with DNS enumeration techniques
 # Useful Commands and Instructions
 ```
 sudo nmap 10.0.5.0/24 -p 53 --open -Pn -oG dns-servers2.txt
@@ -14,7 +14,7 @@ sudo nmap 10.0.5.0/24 -sL --dns-server 10.0.5.22 | grep \( | grep -v nmap | grep
 ```
 This nmap command was modified to filter the output substantially. `-sL` lists targets only, there's no scan. When used with the `--dns-server` tag and a specified DNS server (as identified in the earlier command), a list of hosts (IPs) in the network and their respective hostnames is generated. To omit the addresses that don't have hostnames/aren't active, I used `grep` and then an escape character, `\` followed by a parenthesis to select the lines with hostnames specifically. From there, I used `grep -v` to cut out unneeded lines, and then I used the `cut -b` command again, this time specifying that I want all content of selected lines from byte 22 until the end of the line (relevant hostname and IP information).
 # Issues and Troubleshooting
-
+While working on filtering out content, I had to overcome some issues, such as remembering that in order to grep for a `(` I'd need to specify and escape character `\` first. This allowed me to output only the lines that I wanted. I also needed to learn that you can use `grep -v` multiple times to continuously filter out unwanted information. Specifying both in the same command didn't work as it took the input literally instead of separately.
 # Questions / Reflection
 
 ## Resources / References
@@ -22,4 +22,6 @@ This nmap command was modified to filter the output substantially. `-sL` lists t
 
 [Grep (Linux Man page)](https://man7.org/linux/man-pages/man1/grep.1.html) 
 
-[Cut command (Linux)](https://www.geeksforgeeks.org/cut-command-linux-examples/)
+[Cut command (Linux)](https://www.geeksforgeeks.org/cut-command-linux-examples/) 
+ 
+[awk documentation](https://man7.org/linux/man-pages/man1/awk.1p.html)
