@@ -1,0 +1,23 @@
+# Overview
+
+# Useful Commands and Instructions
+```
+sudo nmap 10.0.5.0/24 -p 53 --open -Pn -oG dns-servers2.txt
+```
+The command above is used to scan the 10.0.5.0 network for a DNS server (hence why it's looking for port 53 with `-p 53`). The `-Pn` flag specifies to only do port scans (no host discovery), and the `--open` specifies to only show open ports. `-oG [FILENAME]` specifies sending Grepable output to the specified file.
+```
+cat dns-servers2.txt | grep -v Nmap | grep -v Status | cut -b 7-15
+```
+The command above prints the contents of the dns-servers file from the nmap command mentioned earlier. `grep -v` A.K.A. `--invert-match` is used to select non-matching lines (the content specified after `-v` will be excluded from the grep). I used this twice to get rid of unneeded content and redundancy. The `cut` command, when used with the `-b` option (byte selection) will extract specific bytes from the output. In this situation, I specified a range of bytes to extract and print, effectively removing the unnecessary information before and after the IP.
+```
+sudo nmap 10.0.5.0/24 -sL --dns-server 10.0.5.22 | grep \( | grep -v nmap | grep -v hosts | cut -b 22-
+```
+This nmap command was modified to filter the output substantially. `-sL` lists targets only, there's no scan. When used with the `--dns-server` tag and a specified DNS server (as identified in the earlier command), a list of hosts (IPs) in the network and their respective hostnames is generated. To omit the addresses that don't have hostnames/aren't active, I used `grep` and then an escape character, `\` followed by a parenthesis to select the lines with hostnames specifically. From there, I used `grep -v` to cut out unneeded lines, and then I used the `cut -b` command again, this time specifying that I want all content of selected lines from byte 22 until the end of the line (relevant hostname and IP information).
+# Issues and Troubleshooting
+
+# Questions / Reflection
+
+## Resources / References
+[nmap documentation](https://www.stationx.net/nmap-cheat-sheet/)
+[Grep (Linux Man page)](https://man7.org/linux/man-pages/man1/grep.1.html)
+[Cut command (Linux)](https://www.geeksforgeeks.org/cut-command-linux-examples/)
