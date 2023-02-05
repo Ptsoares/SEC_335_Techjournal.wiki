@@ -18,6 +18,8 @@ This nmap command was modified to filter the output substantially. `-sL` lists t
 # Questions / Reflection
 
 ## Resources / References
-[nmap documentation](https://www.stationx.net/nmap-cheat-sheet/)
-[Grep (Linux Man page)](https://man7.org/linux/man-pages/man1/grep.1.html)
+[nmap documentation](https://www.stationx.net/nmap-cheat-sheet/) 
+
+[Grep (Linux Man page)](https://man7.org/linux/man-pages/man1/grep.1.html) 
+
 [Cut command (Linux)](https://www.geeksforgeeks.org/cut-command-linux-examples/)
