@@ -24,5 +24,6 @@ The section of the nmap command above will focus on the specific port range.
 The section of the nmap command above will use those specific ports for scanning. 
  
 ## Useful in-context examples and additional flags for nmap
-[TCP & UDP Assignment](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Assignment-3.2:-DNS-Uses-Both-TCP-and-UDP)
+[TCP & UDP Assignment](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Assignment-3.2:-DNS-Uses-Both-TCP-and-UDP) 
+
 [DNS Enumeration](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Activity-3.1:-DNS-Enumeration)
