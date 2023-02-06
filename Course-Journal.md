@@ -130,3 +130,8 @@ The complete functionality of Maltego requires a paid subscription, so only a li
 Transformation Hub 
 
 A collection of sites where Maltego will fetch data--the data sources you want will need to be installed, and they are either: Paid separately, Free, or require you create an account and use an API token to authenticate and use data. 
+# Week 2 (01/23-01/29)
+## Overview
+This week focused on active reconnaissance and dived into network scans in particular.
+# Week 3 (01/30-02/05)
+No lecture this week--all information is within the assignments and class activity.
