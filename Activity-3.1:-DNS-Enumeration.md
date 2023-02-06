@@ -1,6 +1,13 @@
 # Overview
 The goal of this lab is to become more familiar with DNS enumeration techniques
 # Useful Commands and Instructions
+`nslookup` can be forced to use a specific DNS server:
+```
+nslookup [host_address] [DNS_server_address]
+```
+One of the first parts of this lab is to run a script that takes a network prefix (/24) and a DNS server, and from there runs through the address range looking for hosts to identify, outputting the ones that are "up". Here is a [link](https://github.com/Ptsoares/SEC_335_Techjournal/blob/main/Week3/DNSlookup.sh) to the script. 
+ 
+The next step was to use nmap to find DNS servers on the network:
 ```
 sudo nmap 10.0.5.0/24 -p 53 --open -Pn -oG dns-servers2.txt
 ```
@@ -8,11 +15,32 @@ The command above is used to scan the 10.0.5.0 network for a DNS server (hence w
 ```
 cat dns-servers2.txt | grep -v Nmap | grep -v Status | cut -b 7-15
 ```
-The command above prints the contents of the dns-servers file from the nmap command mentioned earlier. `grep -v` A.K.A. `--invert-match` is used to select non-matching lines (the content specified after `-v` will be excluded from the grep). I used this twice to get rid of unneeded content and redundancy. The `cut` command, when used with the `-b` option (byte selection) will extract specific bytes from the output. In this situation, I specified a range of bytes to extract and print, effectively removing the unnecessary information before and after the IP.
+The command above prints the contents of the dns-servers file from the nmap command mentioned earlier. `grep -v` A.K.A. `--invert-match` is used to select non-matching lines (the content specified after `-v` will be excluded from the grep). I used this twice to get rid of unneeded content and redundancy. The `cut` command, when used with the `-b` option (byte selection) will extract specific bytes from the output. In this situation, I specified a range of bytes to extract and print, effectively removing the unnecessary information before and after the IP.  
+ 
+The following is a reverse-lookup from nmap:
 ```
 sudo nmap 10.0.5.0/24 -sL --dns-server 10.0.5.22 | grep \( | grep -v nmap | grep -v hosts | cut -b 22-
 ```
 This nmap command was modified to filter the output substantially. `-sL` lists targets only, there's no scan. When used with the `--dns-server` tag and a specified DNS server (as identified in the earlier command), a list of hosts (IPs) in the network and their respective hostnames is generated. To omit the addresses that don't have hostnames/aren't active, I used `grep` and then an escape character, `\` followed by a parenthesis to select the lines with hostnames specifically. From there, I used `grep -v` to cut out unneeded lines, and then I used the `cut -b` command again, this time specifying that I want all content of selected lines from byte 22 until the end of the line (relevant hostname and IP information).
+
+Because our DNS server is secured, we weren't able to perform a zone transfer on it--instead, there's an intentionally weakened DNS server so that you can practice: 
+ 
+First find the name servers:
+```
+dig @8.8.8.8 +short NS zonetransfer.me
+```
+Attempt the transfer  itself:
+```
+dig axfr @nsztm1.digi.ninja zonetransfer.me > zt.txt
+```
+```
+dig axfr @nsztm2.digi.ninja zonetransfer.me >> zt.txt
+```
+Now there's data stored in zt.txt. Here's a simplified data parse provided in the lab:
+```
+cat zt.txt | awk {'print $1"\t\t\t"$5'} | grep -v ";"
+```
+This output will be a little messy, but it does have some useful information. Below is my modified version that is more focused:
 ```
 cat zt.txt | awk {'print $1","$5'} | grep -E "([0-9]{1,3}[.])" | grep -v ";" | grep -v "ninja"
 ```
