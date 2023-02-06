@@ -133,6 +133,7 @@ A collection of sites where Maltego will fetch data--the data sources you want w
 # Week 2 (01/23-01/29)
 ## Overview
 This week focused on active reconnaissance and dived into network scans in particular.
+## Host Discovery Activity
 ## Reading: Chapter 3: Network Hosts Scanning
 # Week 3 (01/30-02/05)
 No lecture or reading this week--all information is within the assignments and class activity.
