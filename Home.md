@@ -6,7 +6,7 @@ Welcome to the SEC_335_Techjournal wiki! This course is currently in progress--t
 # [Course Journal](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Course-Journal)
 ## [Week 1 (Rules of Engagement, Recon)](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Course-Journal#week-1-0116-0122)
 ## Week 2
-## Week 3
+## [Week 3 (DNS Enumeration)](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Activity-3.1:-DNS-Enumeration)
 ## Week 4
 ## Week 5
 ## Week 6
