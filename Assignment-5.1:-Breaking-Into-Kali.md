@@ -5,7 +5,7 @@ While the device is rebooting, hit "spacebar". Select "Kali/GNU Linux" and selec
  
 Click "Shift" and key down to the line that says "Linux" in it. At the end of the line, append
 ```
-single init#/bin/bash
+single init=/bin/bash
 ```
 Then select "ctrl + x" 
  
