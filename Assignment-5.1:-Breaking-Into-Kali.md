@@ -18,6 +18,13 @@ Now you can run:
 passwd
 ```
 Where you'll be prompted for a password and then need to re-type it.
+## Resetting
+run the following to revert:
+```
+sync
+umount /
+```
 # Issues and Troubleshooting
-
+I didn't have any issues with this assignment!
 # Questions/Reflections
+N/A
