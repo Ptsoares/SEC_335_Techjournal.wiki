@@ -8,7 +8,7 @@ Welcome to the SEC_335_Techjournal wiki! This course is currently in progress--t
 ## [Week 2 (Host Discovery)](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Activity-2.1:-Host-Discovery)
 ## [Week 3 (DNS Enumeration)](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Activity-3.1:-DNS-Enumeration)
 ## [Week 4 (Exploiting Cupcake)](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Activity-4.1:-Exploiting-Cupcake)
-## Week 5
+## [Week 5 (Breaking Into Kali)](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Assignment-5.1:-Breaking-Into-Kali)
 ## Week 6
 ## Week 7
 ## Week 8
