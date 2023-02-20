@@ -9,7 +9,7 @@ Welcome to the SEC_335_Techjournal wiki! This course is currently in progress--t
 ## [Week 3 (DNS Enumeration)](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Activity-3.1:-DNS-Enumeration)
 ## [Week 4 (Exploiting Cupcake)](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Activity-4.1:-Exploiting-Cupcake)
 ## [Week 5 (Breaking Into Kali)](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Assignment-5.1:-Breaking-Into-Kali),[(Password Guessing)](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Lab-5.1:-Password-Guessing)
-## Week 6
+## [Week 6 (Cracking Linux Passwords)](https://github.com/Ptsoares/SEC_335_Techjournal/wiki/Lab-6.1:-Cracking-Linux-Passwords-with-JtR-and-Hashcat)
 ## Week 7
 ## Week 8
 ## Week 9
