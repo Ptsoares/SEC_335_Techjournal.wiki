@@ -25,7 +25,14 @@ https://manpages.org/cewl
 cewl -d 1 -m 3 -w cewlwordlist[CONTEXT].txt [SITE_URL]
 ``` 
 ![image](https://user-images.githubusercontent.com/71037439/218606326-b26fabd7-8265-4d40-897a-015fa680faf8.png)
-
+ 
+From this point, I edited the wordlists to remove all unlikely words (ex. "and","the", etc.)--this was the simplified list. Then I trimmed some more based on the content of the user's bio--this was the small list. 
+ 
+The next step in this process was to mangle the small wordlists. By using `rsmangler`, we're able to take the words from the word list and make them possible passwords:
+```
+rsmangler --file [SOURCE_WORDLIST] -x 12 -m 9 -l -s -e -i -p -u -a --output [OUTPUT_FILE_NAME].mangled.txt
+``` 
+(Note that the ".mangled" file extension isn't necessary, it just helps as a naming convention. All of the switches mentioned as followed (besides --file and --output) are specified to FILTER OUT those results. `--file` specifies the source file to input, `-x` specifies max word length, `-m` specifies minimum word length, `-l` specifies "lowercasing" the word, `-s` swaps the case of the word, `-e` adds "ed" to the end of the word, `-i` adds "ing" to the end of the word, `-p` permutates all of the words, `-u` uppercases the word, and `-a` creates an acronym based on the words in the list.
 ## Notes on using rsmanglier with parameters
 
 ## make note of any issues and how they were resolved
