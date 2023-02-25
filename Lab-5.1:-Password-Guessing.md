@@ -46,8 +46,11 @@ Here's the command for ease of use/reference:
 hydra -l [USERNAME] -P [PASSWORD_LIST] -t [THREAD_NUM] [TARGET_TYPE]:[TARGET_ADDRESS]
 ```
 
-When this is applied to SSH, the earlier part of the command remains the same (assuming that the username remains the same), and the [TARGET_TYPE] must change.
+When this is applied to SSH, the earlier part of the command remains the same (assuming that the username remains the same), and the [TARGET_TYPE] must change. Here's an example of the cracked SSH password:
+ 
+![image](https://user-images.githubusercontent.com/71037439/221367649-fc083bde-d1cb-4dde-a660-1be8ce8228f4.png)
 
 # Issues and Troubleshooting
-Initially, my wordlists were WAY too long for reasonable lengths of time running Hydra. In order to work around this, I further trimmed my initial wordlists, making sure to omit anything that I considered unlikely passwords. This allowed me to discover the HTTP passwords effectively, but the SSH passwords were significantly more difficult.
+Initially, my wordlists were WAY too long for reasonable lengths of time running Hydra. In order to work around this, I further trimmed my initial wordlists, making sure to omit anything that I considered unlikely passwords. This allowed me to discover the HTTP passwords effectively, but the SSH passwords were significantly more difficult. I ultimately attempted using a different username, and this was the issue--the SSH users had a different username scheme. The existing wordlists contained the SSH passwords, but the naming convention for SSH was instead "[FIRSTNAME].[LASTNAME]".
 # Questions/Reflections
+The tools used in this lab were fairly straightforward, however, the difficulty occurred due to how long Hydra would sometimes take to run, and you'd need to try different naming conventions for the usernames. Overall, it shows that password guessing can sometimes be effective, however, it can also take a very long time.
