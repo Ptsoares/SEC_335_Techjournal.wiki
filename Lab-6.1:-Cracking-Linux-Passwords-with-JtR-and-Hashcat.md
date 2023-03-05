@@ -22,7 +22,15 @@ Once you've copied the contents of /etc/passwd and /etc/shadow to your own syste
 ```
 unshadow /home/champuser/week6/etc_passwd.txt /home/champuser/week6/etc_shadow.txt > /home/champuser/week6/parker.crack.password.db
 ```
-[Documentation](https://www.kali.org/tools/john/#unshadow)
+[Documentation](https://www.kali.org/tools/john/#unshadow) 
+ 
+Now that we have the unshadow file, it can be used alongside a wordlist to crack the passwords. In the interest of testing/saving time, I pulled just one of the three users that was generated after this series of events. This new file was named "galadriel.crack.password.txt". 
+ 
+I then ran this file using JtR:
+```
+john --wordlist /home/champuser/rockyou.txt /home/champuser/week6/galadriel.crack.password.txt
+```
+Note that in order to get the wordlist I first had to extract the file and then point JtR to the extracted file.
 # Issues and Troubleshooting
 
 # Questions/Reflection
