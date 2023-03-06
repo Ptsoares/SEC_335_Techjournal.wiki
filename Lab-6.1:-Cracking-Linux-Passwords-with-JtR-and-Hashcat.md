@@ -28,7 +28,7 @@ Now that we have the unshadow file, it can be used alongside a wordlist to crack
  
 I then ran this file using JtR:
 ```
-john --wordlist /home/champuser/rockyou.txt /home/champuser/week6/galadriel.crack.password.txt
+john --wordlist=/home/champuser/rockyou.txt /home/champuser/week6/galadriel.crack.password.txt
 ```
 Note that in order to get the wordlist I first had to extract the file and then point JtR to the extracted file. 
  
@@ -47,6 +47,8 @@ python3 -c "from passlib.hash import sha512_crypt; print(sha512_crypt.hash('[PLA
 ```
 Replace `[PLAINTEXT_PASSWORD]` with the plaintext password. Note that this script imports the SHA512 hashing algorithm, this would need to change should the shadow file use a different hashing algorithm. I ended up needing to add a `;` to denote a new line and get this command working as expected.
 # Issues and Troubleshooting
-My main point of failure in this lab involved John the Ripper. The syntax shown above has been checked against publicly available documentation, and I haven't been able to locate any solutions regarding the error output I've been getting. The scan searches for an incorrect hash type by default, and when I specify the proper format (what the 1800 designates in HashCat) the program fails to complete as expected.
+My main point of failure in this lab involved John the Ripper. The syntax shown above has been checked against publicly available documentation, and I haven't been able to locate any solutions regarding the error output I've been getting. The scan searches for an incorrect hash type by default, and when I specify the proper format (what the 1800 designates in HashCat) the program fails to complete as expected. 
+ 
+**UPDATE**: After a brief conversation with a classmate and the professor, I was able to fix the JtR syntax so that it works as expected. The solution was to add an "=" from the `--wordlist` flag and connect it to the `[WORDLIST_FILEPATH]` parameter. This also allowed the command to run without specifying a hash type (ex. SHA512).
 # Questions/Reflection
 This lab felt very different from anything else I've worked on before--I spent a considerable amount of time working with online documentation trying to troubleshoot John the Ripper and HashCat. Fortunately, I was able to get HashCat working properly and thus was able to retrieve the additional user account credentials. I ended up running the tools within the VM, which was inefficient at best--it took many hours to get the new account passwords, but it was ultimately successful. I spent time working with the different errors I got while using JtR, and even attempted recreating the processing of information, and unfortunately, nothing was yielding results with JtR. Pivoting to HashCat allowed me to be somewhat successful with this lab, and I intend to continue working with JtR and see if I can get it working properly.
