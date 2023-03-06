@@ -30,7 +30,23 @@ I then ran this file using JtR:
 ```
 john --wordlist /home/champuser/rockyou.txt /home/champuser/week6/galadriel.crack.password.txt
 ```
-Note that in order to get the wordlist I first had to extract the file and then point JtR to the extracted file.
-# Issues and Troubleshooting
+Note that in order to get the wordlist I first had to extract the file and then point JtR to the extracted file. 
+ 
+In this scenario, I ran into difficulty with JtR, so after a significant amount of troubleshooting I changed course and approached cracking hashes with the unshadowed users (boromir, gandalf.grey, and galadriel):
 
+```
+hashcat -m 1800 -a 0 -o cracked.txt /home/champuser/week6/boromir.gandalf.crack.password.txt /usr/share/rockyou.txt
+```
+The command above shows hashcat cracking the hashes from the unshadowed file, containing both Boromir and Gandalf's /etc/shadow entries merged with /etc/passwd. The `-m` is intended to specify the hash type. `1800` specifies "sha512crypt $6$, SHA512 (Unix)". This makes sense since the /etc/shadow entries specified "$6$". `-a` specifies attack mode, which when set to "0" means a straight attack mode. (See this [documentation](https://gist.github.com/BeanBagKing/65a40b4ed8b7988454d6520e9b8c9f78) for more information/context on this) `-o` specifies the outfile--in this context, `cracked.txt` was the file the results are output to. After this, I specified the file path of the unshadowed file, and then finally, the file path to the wordlist. (Note that if these files are in the directory you're running the command in, you don't need to specify the file path). 
+ 
+I repeated this process with Galadriel's unshadowed file, yielding the same result at the end of each line in the output file, there's a plaintext password. I tested these passwords in the target environment and was able to log in via SSH with these passwords.
+## Reverse engineering the shadow file using Python
+Here's the command I used to reverse engineer the shadow file using python:
+```
+python3 -c "from passlib.hash import sha512_crypt; print(sha512_crypt.hash('[PLAINTEXT_PASSWORD]',rounds=1000,salt='UvKLGar/VWtqFGCE'))"
+```
+Replace `[PLAINTEXT_PASSWORD]` with the plaintext password. Note that this script imports the SHA512 hashing algorithm, this would need to change should the shadow file use a different hashing algorithm. I ended up needing to add a `;` to denote a new line and get this command working as expected.
+# Issues and Troubleshooting
+My main point of failure in this lab involved John the Ripper. The syntax shown above has been checked against publicly available documentation, and I haven't been able to locate any solutions regarding the error output I've been getting. The scan searches for an incorrect hash type by default, and when I specify the proper format (what the 1800 designates in HashCat) the program fails to complete as expected.
 # Questions/Reflection
+This lab felt very different from anything else I've worked on before--I spent a considerable amount of time working with online documentation trying to troubleshoot John the Ripper and HashCat. Fortunately, I was able to get HashCat working properly and thus was able to retrieve the additional user account credentials. I ended up running the tools within the VM, which was inefficient at best--it took many hours to get the new account passwords, but it was ultimately successful. I spent time working with the different errors I got while using JtR, and even attempted recreating the processing of information, and unfortunately, nothing was yielding results with JtR. Pivoting to HashCat allowed me to be somewhat successful with this lab, and I intend to continue working with JtR and see if I can get it working properly.
