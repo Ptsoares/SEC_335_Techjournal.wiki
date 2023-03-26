@@ -36,7 +36,7 @@ Set-MpPreference -DisableRealtimeMonitoring $true
 ```  
 If this runs without errors you should be able to enter Windows commands from the Kali box. Below is a visual example:
 
-![image](https://user-images.githubusercontent.com/71037439/227801169-b0d50248-d879-4b70-9965-93a1a359f1de.png)
+![image](https://user-images.githubusercontent.com/71037439/227801187-38c381c9-1096-4213-9a9d-632b67e3e663.png)
 
 # Issues and Troubleshooting
 One of the major issues I faced while working on this lab was the setup/implementation of the script on Pippin. It took lots of trial and error, and eventually a short conversation with the professor to clarify a stable process. I'd found an appropriate way of executing the reverse shell, however, I needed to ensure that the URL was reading properly. I achieved this with the URL encoding that was recommended to me.
