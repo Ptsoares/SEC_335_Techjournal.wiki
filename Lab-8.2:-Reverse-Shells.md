@@ -43,6 +43,10 @@ Another way to invoke a reverse shell could be utilizing a Python script. Below 
 
 ![image](https://user-images.githubusercontent.com/71037439/227803480-cd544fa9-f1e2-471c-8022-8476c462337d.png)
 
+Here's the NetCat session and some commands run based off the PHP backdoor again, this time utilizing the Python script:
+
+![image](https://user-images.githubusercontent.com/71037439/227803651-51bdc7cf-291a-4ca6-a706-6294ed044402.png)
+
 # Issues and Troubleshooting
 One of the major issues I faced while working on this lab was the setup/implementation of the script on Pippin. It took lots of trial and error, and eventually a short conversation with the professor to clarify a stable process. I'd found an appropriate way of executing the reverse shell, however, I needed to ensure that the URL was reading properly. I achieved this with the URL encoding that was recommended to me.
 # Questions/Reflection
