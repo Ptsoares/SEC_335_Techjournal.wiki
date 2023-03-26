@@ -34,7 +34,10 @@ Make sure to replace [ATTACKER_IP] and [ATTACKER_PORT] with their respective val
 ```PowerShell
 Set-MpPreference -DisableRealtimeMonitoring $true
 ```  
-If this runs without errors you should be able to enter Windows commands from the Kali box.
+If this runs without errors you should be able to enter Windows commands from the Kali box. Below is a visual example:
+
+![image](https://user-images.githubusercontent.com/71037439/227801110-51ae87c4-40e3-4db0-a829-49a6af64fcc9.png)
+
 # Issues and Troubleshooting
 One of the major issues I faced while working on this lab was the setup/implementation of the script on Pippin. It took lots of trial and error, and eventually a short conversation with the professor to clarify a stable process. I'd found an appropriate way of executing the reverse shell, however, I needed to ensure that the URL was reading properly. I achieved this with the URL encoding that was recommended to me.
 # Questions/Reflection
