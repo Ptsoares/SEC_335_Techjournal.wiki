@@ -38,6 +38,11 @@ If this runs without errors you should be able to enter Windows commands from th
 
 ![image](https://user-images.githubusercontent.com/71037439/227801187-38c381c9-1096-4213-9a9d-632b67e3e663.png)
 
+## Using Python
+Another way to invoke a reverse shell could be utilizing a Python script. Below is a screenshot of the plaintext and URL encoded Python script provided in [Chris](https://blog.finxter.com/python-one-line-reverse-shell/)'s blog post.
+
+![image](https://user-images.githubusercontent.com/71037439/227803480-cd544fa9-f1e2-471c-8022-8476c462337d.png)
+
 # Issues and Troubleshooting
 One of the major issues I faced while working on this lab was the setup/implementation of the script on Pippin. It took lots of trial and error, and eventually a short conversation with the professor to clarify a stable process. I'd found an appropriate way of executing the reverse shell, however, I needed to ensure that the URL was reading properly. I achieved this with the URL encoding that was recommended to me.
 # Questions/Reflection
