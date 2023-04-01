@@ -1,5 +1,5 @@
 # Overview
-
+The goal of this lab is to revisit SQL injection using a tutorial-based walkthrough.
 # Useful Commands and Instruction
 ## Lab Prep
 In order to conduct this lab properly, a series of commands must be run to initialize the environment (Note this lab is in Kali):
@@ -35,6 +35,23 @@ Edit the index.php file (note the highlighted section commented with "//SEC335":
 ![image](https://user-images.githubusercontent.com/71037439/228084544-18c27ea2-6f2b-4a3b-8888-aa40f6545ed0.png)
 
 These additions are responsible for updating error handling and debugging capabilities since by default you wouldn't get the same amount of information.
-# Issues and Troubleshooting
+## SQLi Walkthrough
+Here's the walk-through for reference purposes: 
 
+[SQL Injection Walkthrough](https://dinohacks.blogspot.com/2019/09/audi-sqli-labs-lesson-1-walkthrough.html) 
+ 
+Here's another helpful resource I used:
+
+[Helpful SQL Injection Inputs](https://pentestmonkey.net/cheat-sheet/sql-injection/mysql-sql-injection-cheat-sheet) 
+ 
+## Using sqlmap
+The sqlmap tool is built into Kali Linux, here's the [documentation](https://www.kali.org/tools/sqlmap/#tool-documentation). 
+ 
+In order to dump the `users` table from the `security` database, I ran the following command:
+```Kali
+sqlmap -u “http://127.0.0.1:8090/Less-1?id=1” –dump
+```
+# Issues and Troubleshooting
+I didn't have too many troubleshooting issues with this lab since most of the walkthrough was pretty self-explanatory. I did have to do some trial-and-error with the sqlmap syntax, since I wanted to see if I could only output the `users` table from the `security` database.
 # Questions/Reflection
+This lab was a good revisit for SQL injection. I found some helpful resources that I should be able to utilize in future pen tests in this course, and I once again found the environment "safe" enough to experiment with, so I found out more about what syntax worked, and what didn't. Overall, this lab was fairly straightforward.
