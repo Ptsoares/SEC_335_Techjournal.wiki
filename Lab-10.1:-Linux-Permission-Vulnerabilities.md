@@ -63,7 +63,18 @@ sudo chown root:root [FILE_NAME]
 This command will change the ownership of the file to root and set the group to root. Now let's add the suid bit:
 ```
 sudo chmod u+s [FILE_NAME]
+``` 
+Now when we run the program again as a normal user (no `sudo` we're returned with `root` as shown in the screenshot below):
+
+![image](https://user-images.githubusercontent.com/71037439/229655701-57ab2d9b-280b-4369-a964-171f6668c3dc.png)
+ 
+So, how is this helpful from an ethical hacking perspective? Files with a suid bit enabled mean that a regular user is technically running the file as root. This leaves room for privilege escalation, and it's helpful to try and find what files on a system fall under this umbrella. Here's the command to search for files with a suid bit enabled:
 ```
+find / -perm -u=s -type f 2>/dev/null
+```
+To clarify the syntax: This command is saying "find from the root directory the following permissions: files owned by the root user that are of the file type 'regular' and redirect standard errors to the /dev/null path.  
+
+Here's the [resource](https://www.hackingarticles.in/linux-privilege-escalation-using-suid-binaries/) I used for searching for files with the suid bit enabled. 
 # Issues and Troubleshooting
 
 # Questions / Reflections
