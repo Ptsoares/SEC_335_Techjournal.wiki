@@ -75,8 +75,19 @@ find / -perm -u=s -type f 2>/dev/null
 To clarify the syntax: This command is saying "find from the root directory the following permissions: files owned by the root user that are of the file type 'regular' and redirect standard errors to the /dev/null path.  
 
 Here's the [resource](https://www.hackingarticles.in/linux-privilege-escalation-using-suid-binaries/) I used for searching for files with the suid bit enabled.  
+## rwx errors 
+Another potentially helpful element when considering pen testing and file permissions are globally writable files. Here's how to create one (no, you shouldn't use this permission, generally):
+```
+sudo chmod o+w [FILE_NAME]
+``` 
+This makes for a messy and dangerous way to live. From a hacker's perspective, locating the globally writable files is easy so long as they have a basic user account:
+```
+find / -perm -o=w -type f 2>/dev/null
+```
+You can `| grep` after this command to filter out your output some more too, if you're looking for files in a specific directory. 
  
-## rwx errors
+Here's a [reference](https://tutonics.com/2012/12/find-files-based-on-their-permissions.html) on using the `find` command with various permissions. Also bear in mind that `grep -v` is helpful as it does an inverted search (i.e. ignore lines that contain "X").
 # Issues and Troubleshooting
-
+I didn't run into any crazy issues in this lab, most of the commands and permissions logic was relatively easy to find online. I've done my best to record the resources I've found, but I'm sure the links will break quickly. It took a few tries at understanding how file permissions work, but this lab did a good job re-exposing me to their logic. Overall this was a manageable lab with a good balance of hints in the lab and areas for independent troubleshooting.
 # Questions / Reflections
+N/A
