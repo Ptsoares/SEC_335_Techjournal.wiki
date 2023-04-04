@@ -74,7 +74,9 @@ find / -perm -u=s -type f 2>/dev/null
 ```
 To clarify the syntax: This command is saying "find from the root directory the following permissions: files owned by the root user that are of the file type 'regular' and redirect standard errors to the /dev/null path.  
 
-Here's the [resource](https://www.hackingarticles.in/linux-privilege-escalation-using-suid-binaries/) I used for searching for files with the suid bit enabled. 
+Here's the [resource](https://www.hackingarticles.in/linux-privilege-escalation-using-suid-binaries/) I used for searching for files with the suid bit enabled.  
+ 
+## rwx errors
 # Issues and Troubleshooting
 
 # Questions / Reflections
