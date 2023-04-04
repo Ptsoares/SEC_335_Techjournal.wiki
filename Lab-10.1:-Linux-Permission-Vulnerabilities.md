@@ -1,0 +1,69 @@
+# Overview
+The goal of this lab is to understand how Linux permissions can be misused in a manner that allows for exploitation.
+# Useful Commands and Instructions
+## suid programs
+The program written in C below is used to print the "effective user name"--this means that it's not who necessarily invokes the process, but who (i.e. what permissions) is the one that's running the process.
+```C
+#include <stdlib.h>
+#include <pwd.h>
+#include <stdio.h>
+#include <unistd.h>
+
+/*
+SEC335 Illustrate SUID Programs
+* based on: https://stackoverflow.com/questions/8953424/how-to-get-the-username-in-c-c-in-linux
+* Make sure run the following
+* sudo chown root:root nameofprogram
+* sudo chmod u+s nameofprogram
+*/
+
+int main(int argc, char *argv[])
+{
+  struct passwd *pw;
+  uid_t uid;
+ 
+  uid = geteuid ();
+  pw = getpwuid (uid);
+  if (pw)
+    {
+      puts (pw->pw_name);
+      exit (EXIT_SUCCESS);
+    }
+  else
+  {
+     puts ("Error");
+     exit (EXIT_FAILURE);
+  }
+}
+```
+Here's an example of how it works:
+ 
+![image](https://user-images.githubusercontent.com/71037439/229652790-744c4b75-6d4c-4f6f-867c-9a69f2c3b103.png)
+ 
+In the lab we were asked to determine the file permission for `effective_user` in Octal--here are two ways to do this:
+
+![image](https://user-images.githubusercontent.com/71037439/229653449-568ee5c9-52c4-4813-be51-1ad92cd58701.png)
+ 
+You can either run `stat [FILE_NAME]` or you can get a little fancier and only provide the desired output:
+```
+stat -c '%a' [FILE_NAME]
+``` 
+Here's a helpful [resource](https://www.cyberciti.biz/faq/get-octal-file-permissions-from-command-line-on-linuxunix/) where I found how to use `stat` to calculate the permissions for the file in Octal. 
+ 
+Here's another example, where the permissions are set at the root level for users (since we need to update `/etc/passwd` and `/etc/shadow` when changing a password): 
+ 
+![image](https://user-images.githubusercontent.com/71037439/229654466-c01ace70-81b7-44b9-8e89-c2702ecef257.png)
+
+If a suid bit is set that means the program runs with the owner's permission (in the example above, the permissions would be root so that the secure files could be updated). 
+ 
+Let's experiment with this C program to demonstrate how this suid bit works in another way--start by changing ownership of the file to root (you'll need to `sudo` in order to change the permission:
+```
+sudo chown root:root [FILE_NAME]
+```
+This command will change the ownership of the file to root and set the group to root. Now let's add the suid bit:
+```
+sudo chmod u+s [FILE_NAME]
+```
+# Issues and Troubleshooting
+
+# Questions / Reflections
